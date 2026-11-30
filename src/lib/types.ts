@@ -12,7 +12,7 @@ export interface SessionInfo {
 
 export interface MediaAsset {
   id: string;
-  kind: 'image' | 'video' | 'document';
+  kind: 'image' | 'video' | 'document' | 'audio';
   status: 'pending' | 'processing' | 'ready' | 'failed' | 'archived';
   originalFilename: string;
   mimeType: string;

@@ -2,7 +2,7 @@
 import { api } from '@/lib/api';
 import type { MediaAsset } from '@/lib/types';
 
-export const ACCEPT = 'image/jpeg,image/png,image/webp,image/avif,image/gif,video/mp4,video/webm,application/pdf';
+export const ACCEPT = 'image/jpeg,image/png,image/webp,image/avif,image/gif,video/mp4,video/webm,application/pdf,audio/mpeg,audio/ogg,audio/mp4,audio/x-m4a,audio/wav';
 
 /**
  * Secure upload flow (blueprint §08):

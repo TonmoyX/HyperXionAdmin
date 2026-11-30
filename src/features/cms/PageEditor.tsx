@@ -22,7 +22,7 @@ interface Page {
   sections: { id: string; sectionKey: string; contentJson: Record<string, unknown>; isEnabled: boolean }[];
 }
 
-const PUBLIC_PATH: Record<string, string> = { home: '/', about: '/about', explore: '/explore', contact: '/contact', privacy: '/privacy', terms: '/terms', universe: '/universe', 'black-holes': '/black-holes', stars: '/stars', galaxies: '/galaxies', comets: '/comets', spacecraft: '/spacecraft', 'rocket-science': '/rocket-science' };
+const PUBLIC_PATH: Record<string, string> = { home: '/', about: '/about', explore: '/explore', contact: '/contact', privacy: '/privacy', terms: '/terms', 'black-holes': '/black-holes', stars: '/stars', galaxies: '/galaxies', comets: '/comets', spacecraft: '/spacecraft', 'rocket-science': '/rocket-science' };
 
 export function PageEditor({ id, title, back }: { id: string; title?: string; back?: { href: string; label: string } }) {
   const key = ['pages', id];

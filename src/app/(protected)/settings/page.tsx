@@ -9,8 +9,8 @@ import { Button, Card, Checkbox, ErrorState, Field, Input, LoadingRows, PageHead
 import { MediaPicker } from '@/components/MediaPicker';
 
 type Values = Record<string, Record<string, unknown>>;
-type Tab = 'identity' | 'contact' | 'social' | 'announcement' | 'seo' | 'footer';
-const KEY: Record<Tab, string> = { identity: 'site.identity', contact: 'site.contact', social: 'site.social', announcement: 'site.announcement', seo: 'site.seo', footer: 'site.footer' };
+type Tab = 'identity' | 'contact' | 'social' | 'announcement' | 'seo' | 'footer' | 'music';
+const KEY: Record<Tab, string> = { identity: 'site.identity', contact: 'site.contact', social: 'site.social', announcement: 'site.announcement', seo: 'site.seo', footer: 'site.footer', music: 'site.music' };
 
 const strip = (o: Record<string, unknown>) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '' && v !== undefined));
 
@@ -21,7 +21,7 @@ function SettingsInner() {
   const { data, isLoading, isError, error } = useQuery({ queryKey: ['settings'], queryFn: () => api.get<{ values: Values }>('/admin/settings') });
   const [values, setValues] = useState<Values>({});
   const [dirty, setDirty] = useState(false);
-  const [picker, setPicker] = useState<null | 'logoMediaId' | 'ogImageMediaId'>(null);
+  const [picker, setPicker] = useState<null | 'logoMediaId' | 'ogImageMediaId' | 'audioMediaId'>(null);
   useUnsavedChanges(dirty);
   useEffect(() => {
     if (data) {
@@ -47,8 +47,8 @@ function SettingsInner() {
       )}
     </Field>
   );
-  const media = (field: 'logoMediaId' | 'ogImageMediaId', lbl: string) => (
-    <Field label={lbl}>
+  const media = (field: 'logoMediaId' | 'ogImageMediaId' | 'audioMediaId', lbl: string, hint?: string) => (
+    <Field label={lbl} hint={hint}>
       <div className="flex gap-2">
         <Input readOnly value={String(v[field] ?? '')} placeholder="None" className="font-mono text-xs" />
         <Button type="button" onClick={() => setPicker(field)}>Choose</Button>
@@ -76,6 +76,7 @@ function SettingsInner() {
           { id: 'announcement', label: 'Announcement' },
           { id: 'seo', label: 'SEO' },
           { id: 'footer', label: 'Footer' },
+          { id: 'music', label: 'Music' },
         ]}
       />
       <Card className="max-w-3xl">
@@ -129,6 +130,20 @@ function SettingsInner() {
               {text('twitterHandle', 'X / Twitter handle', { max: 40 })}
             </>
           )}
+          {tab === 'music' && (
+            <>
+              <p className="rounded-lg border border-amber-400/30 bg-amber-400/5 px-3 py-2 text-sm text-amber-100">
+                Only use music you have the rights to play publicly (your own, licensed, or royalty-free). Film soundtracks are copyrighted.
+              </p>
+              <Checkbox label="Show the music on/off button in the website navbar" checked={!!v.enabled} onChange={(e) => set('enabled', e.target.checked)} />
+              {media('audioMediaId', 'Music file', 'MP3, OGG, M4A or WAV — upload it in the picker. It loops; visitors start it with the navbar button.')}
+              {text('title', 'Track title (shown as the button tooltip)', { max: 120 })}
+              {text('credit', 'Credit / licence', { max: 200, hint: 'e.g. “Space Ambient” by … — CC BY 4.0' })}
+              <Field label={`Volume: ${Number(v.volume ?? 40)}%`}>
+                <input type="range" min={5} max={100} step={5} value={Number(v.volume ?? 40)} onChange={(e) => set('volume', Number(e.target.value))} className="w-full accent-sky-400" />
+              </Field>
+            </>
+          )}
           {tab === 'footer' && (
             <>
               {text('text', 'Footer text', { max: 500, area: true })}
@@ -137,13 +152,14 @@ function SettingsInner() {
           )}
         </div>
       </Card>
-      <MediaPicker open={!!picker} onClose={() => setPicker(null)} onSelect={(m) => picker && set(picker, m.id)} />
+      <MediaPicker open={!!picker} kind={picker === 'audioMediaId' ? 'audio' : 'image'} title={picker === 'audioMediaId' ? 'Select music' : undefined} onClose={() => setPicker(null)} onSelect={(m) => picker && set(picker, m.id)} />
     </>
   );
 }
 
 function prepare(tab: Tab, v: Record<string, unknown>) {
   if (tab === 'social') return { links: ((v.links as { label: string; href: string }[]) ?? []).filter((l) => l.label.trim() && l.href.trim()) };
+  if (tab === 'music') return { ...strip({ enabled: !!v.enabled, audioMediaId: v.audioMediaId, title: v.title, credit: v.credit }), enabled: !!v.enabled, volume: Number(v.volume ?? 40), ...(v.audioMediaId === null && { audioMediaId: null }) };
   if (tab === 'announcement') return strip({ enabled: !!v.enabled, message: String(v.message ?? ''), href: v.href, tone: v.tone ?? 'info' });
   const out = strip(v);
   for (const k of ['logoMediaId', 'ogImageMediaId']) if (v[k] === null) out[k] = null;

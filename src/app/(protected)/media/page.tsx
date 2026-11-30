@@ -53,6 +53,7 @@ export default function MediaLibraryPage() {
               <option value="image">Images</option>
               <option value="video">Videos</option>
               <option value="document">Documents</option>
+              <option value="audio">Audio</option>
             </Select>
             <Select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} className="w-40" aria-label="Status">
               <option value="">Active</option>
@@ -123,6 +124,7 @@ function MediaDetail({ id, onClose }: { id: string; onClose: () => void }) {
   const inUse = u.celestialBodies.length + u.missions.length + u.spacecraft.length + u.articles.length + u.quizzes.length + u.pages.length + u.settings.length + u.documents.length;
   return (
     <Card title="Details" actions={<button type="button" onClick={onClose} className="text-xs text-muted hover:text-fg">Close ✕</button>}>
+      {data.kind === 'audio' && data.status === 'ready' && <audio controls preload="none" src={data.url} className="mb-4 w-full" />}
       {data.kind === 'image' && data.status === 'ready' && <img src={data.thumbnailUrl ?? data.url} alt={data.altText ?? ''} className="mb-4 w-full rounded-lg" />}
       <dl className="mb-4 grid grid-cols-2 gap-2 text-xs">
         <dt className="text-muted">File</dt>

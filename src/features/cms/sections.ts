@@ -21,6 +21,7 @@ export const SECTION_DEFS: Record<string, { label: string; description: string; 
       { key: 'primaryCta', label: 'Primary button', kind: 'link' },
       { key: 'secondaryCta', label: 'Secondary button', kind: 'link' },
       { key: 'backgroundMediaId', label: 'Background image', kind: 'media' },
+      { key: 'imageMediaId', label: 'Side image (round)', kind: 'media' },
     ],
   },
   featured_bodies: { label: 'Featured celestial bodies', description: 'Cards of featured planets and objects.', fields: [{ key: 'title', label: 'Title', kind: 'text', required: true }, { key: 'subtitle', label: 'Subtitle', kind: 'textarea' }, { key: 'limit', label: 'Number of items (1–12)', kind: 'number' }] },

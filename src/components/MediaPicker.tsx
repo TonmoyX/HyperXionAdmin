@@ -10,7 +10,7 @@ import { Button, Field, Input, Spinner } from './ui';
 import { useToast } from './toast';
 
 /** Modal to pick an existing ready asset or upload a new one with attribution. */
-export function MediaPicker({ open, onClose, onSelect, kind = 'image', title = 'Select media' }: { open: boolean; onClose: () => void; onSelect: (m: MediaAsset) => void; kind?: 'image' | 'video' | 'document'; title?: string }) {
+export function MediaPicker({ open, onClose, onSelect, kind = 'image', title = 'Select media' }: { open: boolean; onClose: () => void; onSelect: (m: MediaAsset) => void; kind?: 'image' | 'video' | 'document' | 'audio'; title?: string }) {
   const [q, setQ] = useState('');
   const dq = useDebounced(q);
   const { data, isLoading } = useQuery({
@@ -99,7 +99,7 @@ export function Uploader({ onUploaded, compact = false }: { onUploaded?: (m: Med
     <div className={`space-y-3 rounded-xl border border-line/70 bg-bg/40 p-4 ${compact ? '' : 'self-start'}`}>
       <p className="text-sm font-medium text-fg">Upload new</p>
       <input ref={fileRef} type="file" accept={ACCEPT} onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="block w-full text-xs text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-elevated file:px-3 file:py-2 file:text-fg" />
-      <p className="text-[11px] text-muted">JPEG, PNG, WebP, AVIF, GIF (≤20 MB), MP4/WebM, PDF (≤100 MB). Content is verified server-side.</p>
+      <p className="text-[11px] text-muted">JPEG, PNG, WebP, AVIF, GIF (≤20 MB), MP4/WebM, PDF (≤100 MB), MP3/OGG/M4A (≤30 MB), WAV (≤60 MB). Content is verified server-side.</p>
       <Field label="Alt text" hint="Describe the image for screen readers.">
         <Input value={meta.altText} onChange={(e) => setMeta({ ...meta, altText: e.target.value })} maxLength={300} />
       </Field>
