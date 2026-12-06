@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   basePath: '/admin',
   reactStrictMode: true,
   poweredByHeader: false,
+  // Lint runs separately (npm run lint); production installs skip ESLint.
+  eslint: { ignoreDuringBuilds: true },
   async headers() {
     return [
       {
