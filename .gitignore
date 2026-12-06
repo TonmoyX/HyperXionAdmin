@@ -7,3 +7,6 @@ out
 *.tsbuildinfo
 test-results
 playwright-report
+
+# Production values for the Render dashboard (never commit)
+.env.render
