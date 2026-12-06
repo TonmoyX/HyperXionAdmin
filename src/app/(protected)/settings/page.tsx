@@ -128,6 +128,8 @@ function SettingsInner() {
               {text('defaultDescription', 'Default description', { max: 320, area: true })}
               {media('ogImageMediaId', 'Default Open Graph image')}
               {text('twitterHandle', 'X / Twitter handle', { max: 40 })}
+              {text('googleVerification', 'Google Search Console code', { hint: 'Only the content="…" value from the HTML-tag verification method.', max: 120 })}
+              {text('bingVerification', 'Bing Webmaster code', { hint: 'Only the content="…" value from the msvalidate.01 meta tag.', max: 120 })}
             </>
           )}
           {tab === 'music' && (

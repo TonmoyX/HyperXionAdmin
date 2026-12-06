@@ -22,7 +22,7 @@ interface Page {
   sections: { id: string; sectionKey: string; contentJson: Record<string, unknown>; isEnabled: boolean }[];
 }
 
-const PUBLIC_PATH: Record<string, string> = { home: '/', about: '/about', explore: '/explore', contact: '/contact', privacy: '/privacy', terms: '/terms', 'black-holes': '/black-holes', stars: '/stars', galaxies: '/galaxies', comets: '/comets', spacecraft: '/spacecraft', 'rocket-science': '/rocket-science' };
+const PUBLIC_PATH: Record<string, string> = { home: '/', about: '/about', explore: '/explore', contact: '/contact', privacy: '/privacy', terms: '/terms', 'black-holes': '/black-holes', stars: '/stars', galaxies: '/galaxies', comets: '/comets', spacecraft: '/spacecraft', 'rocket-science': '/rocket-science', 'solar-system': '/solar-system', missions: '/missions', articles: '/articles', quiz: '/quiz', discoveries: '/discoveries' };
 
 export function PageEditor({ id, title, back }: { id: string; title?: string; back?: { href: string; label: string } }) {
   const key = ['pages', id];
@@ -101,8 +101,8 @@ export function PageEditor({ id, title, back }: { id: string; title?: string; ba
           </Card>
           <Card title="SEO">
             <div className="space-y-4">
-              <Field label="SEO title" hint={`${meta.seoTitle.length}/160`}><Input maxLength={160} value={meta.seoTitle} onChange={(e) => { setMeta({ ...meta, seoTitle: e.target.value }); setDirty(true); }} /></Field>
-              <Field label="SEO description" hint={`${meta.seoDescription.length}/320`}><Textarea rows={3} maxLength={320} className="font-sans" value={meta.seoDescription} onChange={(e) => { setMeta({ ...meta, seoDescription: e.target.value }); setDirty(true); }} /></Field>
+              <Field label="SEO title" hint={`${meta.seoTitle.length} characters. Aim for 50–60, main keyword first.`}><Input maxLength={160} value={meta.seoTitle} onChange={(e) => { setMeta({ ...meta, seoTitle: e.target.value }); setDirty(true); }} /></Field>
+              <Field label="SEO description" hint={`${meta.seoDescription.length} characters. Aim for 120–160; Google cuts off anything longer.`}><Textarea rows={3} maxLength={320} className="font-sans" value={meta.seoDescription} onChange={(e) => { setMeta({ ...meta, seoDescription: e.target.value }); setDirty(true); }} /></Field>
             </div>
           </Card>
         </div>

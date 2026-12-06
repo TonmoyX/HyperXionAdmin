@@ -98,8 +98,8 @@ export function ArticleForm({ initial, coverUrl, onSubmit, formId, onDirtyChange
         </Card>
         <Card title="SEO">
           <div className="space-y-4">
-            <Field label="SEO title"><Input maxLength={160} {...register('seoTitle')} /></Field>
-            <Field label="SEO description"><Textarea rows={3} maxLength={320} className="font-sans" {...register('seoDescription')} /></Field>
+            <Field label="SEO title" hint="Aim for 50–60 characters, with the main keyword near the start."><Input maxLength={160} {...register('seoTitle')} /></Field>
+            <Field label="SEO description" hint="Aim for 120–160 characters. Google cuts off anything longer."><Textarea rows={3} maxLength={320} className="font-sans" {...register('seoDescription')} /></Field>
           </div>
         </Card>
       </div>

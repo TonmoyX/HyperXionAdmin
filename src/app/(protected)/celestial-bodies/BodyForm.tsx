@@ -227,8 +227,8 @@ export function BodyForm({ initial, onSubmit, submitting, formId, onDirtyChange,
         </Card>
         <Card title="SEO">
           <div className="space-y-4">
-            <Field label="SEO title" hint={`${watch('seoTitle')?.length ?? 0}/160`}><Input maxLength={160} {...register('seoTitle')} /></Field>
-            <Field label="SEO description" hint={`${watch('seoDescription')?.length ?? 0}/320`}><Textarea rows={3} maxLength={320} className="font-sans" {...register('seoDescription')} /></Field>
+            <Field label="SEO title" hint={`${watch('seoTitle')?.length ?? 0} characters. Aim for 50–60, main keyword first.`}><Input maxLength={160} {...register('seoTitle')} /></Field>
+            <Field label="SEO description" hint={`${watch('seoDescription')?.length ?? 0} characters. Aim for 120–160; Google cuts off anything longer.`}><Textarea rows={3} maxLength={320} className="font-sans" {...register('seoDescription')} /></Field>
           </div>
         </Card>
         {submitting && <p className="text-xs text-muted">Saving…</p>}
